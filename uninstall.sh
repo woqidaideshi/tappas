@@ -14,7 +14,7 @@ readonly GSTREAMER_CACHE=${HOME}/.cache/gstreamer-1.0
 readonly TAPPAS_VERSION=$(grep -a1 project core/hailo/meson.build | grep version | cut -d':' -f2 | tr -d "', ")
 
 # indication that older version of Tappas (pre-3.24) exists on the host
-readonly LIB_DIR=/usr/lib/$(uname -m)-linux-gnu
+readonly LIB_DIR=/usr/local/lib64/$(uname -m)-linux-gnu
 readonly OLD_TAPPAS_INSTALLATION=${LIB_DIR}/gstreamer-1.0/libgsthailotools.so
 readonly OLD_TAPPAS_LIBS=(
     "libgsthailometa.so"
@@ -27,7 +27,7 @@ readonly OLD_TAPPAS_LIBS=(
 )
 readonly OLD_TAPPAS_FILES=(
     "${LIB_DIR}/pkgconfig/gsthailometa.pc"
-    "/usr/include/gsthailometa"
+    "/usr/local/include/gsthailometa"
 )
 #############################################
 

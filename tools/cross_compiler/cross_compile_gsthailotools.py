@@ -17,8 +17,8 @@ FOLDER_NAME = Path(__file__).resolve().parent
 
 class GstreamerInstall:
     INCLUDES = [
-        '/usr/include/hailort',
-        '/usr/include/gst-hailo/metadata',
+        '/usr/local/include/hailort',
+        '/usr/local/include/gst-hailo/metadata',
     ]
     LIBARGS_TEMPLATE = "{}-std=c++17"
 

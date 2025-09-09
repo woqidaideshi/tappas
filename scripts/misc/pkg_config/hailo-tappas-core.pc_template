@@ -44,6 +44,6 @@ Cflags: -I${includedir} \
         -I${xtensor_blas_includedir} \
         -I${xtensor_includedir} \
         -I${xtl_includedir} \
-        -I/usr/include/hailo/ \
-        -I/usr/include/gstreamer-1.0/gst/hailo/ \
+        -I/usr/local/include/hailo/ \
+        -I/usr/local/include/gstreamer-1.0/gst/hailo/ \
         ${tappas_cpp_args}

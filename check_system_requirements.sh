@@ -16,30 +16,31 @@ fi
 declare -a apt_reqs
 
 apt_reqs[0]='ffmpeg'
-apt_reqs[1]='x11-utils'
-apt_reqs[2]='python3-dev'
+apt_reqs[1]='xorg-x11-utils'
+apt_reqs[2]='python3-devel'
 apt_reqs[3]='python3-pip'
 apt_reqs[4]='python3-setuptools'
-apt_reqs[5]='libgirepository'
-apt_reqs[6]="gcc-$GCC_VERSION"
-apt_reqs[7]="g++-$GCC_VERSION"
-apt_reqs[8]='python-gi-dev'
-apt_reqs[9]='pkg-config'
-apt_reqs[10]='libcairo2-dev'
-apt_reqs[11]='libgirepository1.0-dev'
-apt_reqs[12]='libgstreamer1.0-dev'
+
+apt_reqs[5]='gobject-introspection-devel'
+apt_reqs[6]="gcc"
+apt_reqs[7]="gcc-c++"
+apt_reqs[8]='pygobject3-devel'
+
+apt_reqs[9]='pkgconf'
+apt_reqs[10]='cairo-devel'
+apt_reqs[11]='gobject-introspection-devel'
+apt_reqs[12]='gstreamer1-devel'
 apt_reqs[13]='cmake'
-apt_reqs[14]='libgstreamer-plugins-base1.0-dev'
-apt_reqs[15]='libzmq3-dev'
+apt_reqs[14]='gstreamer1-plugins-base-devel'
+apt_reqs[15]='zeromq-devel'
 apt_reqs[16]='rsync'
 apt_reqs[17]='git'
-apt_reqs[18]='libgstreamer-plugins-bad1.0-dev'
-apt_reqs[19]='gstreamer1.0-plugins-base'
-apt_reqs[20]='gstreamer1.0-plugins-good'
-apt_reqs[21]='gstreamer1.0-plugins-bad'
-apt_reqs[22]='gstreamer1.0-libav'
-apt_reqs[23]='gstreamer1.0-tools'
-apt_reqs[24]='gstreamer1.0-x'
+apt_reqs[18]='gstreamer1-plugins-bad-free-devel'
+apt_reqs[19]='gstreamer1-plugins-base'
+apt_reqs[20]='gstreamer1-plugins-good'
+apt_reqs[21]='gstreamer1-plugins-bad-free'
+apt_reqs[22]='gstreamer1-libav'
+apt_reqs[23]='gstreamer1'
 
 
 declare -a pkg_config_reqs
@@ -54,7 +55,7 @@ pkg_config_reqs[5]='opencv_flann'
 error=false
 
 function check_system_requirements__apt_packages() {
-    installed_packages=$(apt list --installed)
+    installed_packages=$(dnf list --installed)
     for requirement in ${apt_reqs[@]}
     do
         # Find if the current requirement is installed with apt:

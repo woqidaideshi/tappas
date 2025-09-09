@@ -149,9 +149,9 @@ function install_hailo() {
 
   $TAPPAS_WORKSPACE/scripts/gstreamer/install_gstreamer.sh --target-platform $target_platform $cross_compile_command
 
-  libgsthailo_version=$(ldd /usr/lib/$(uname -m)-linux-gnu/gstreamer-1.0/libgsthailo.so | grep -o 'libhailort.*' | awk '{print $1}')
+  libgsthailo_version=$(ldd /usr/local/lib64/$(uname -m)-linux-gnu/gstreamer-1.0/libgsthailo.so | grep -o 'libhailort.*' | awk '{print $1}')
   libgsthailo_ver_num=${libgsthailo_version#*libhailort.so.}
-  libhailort_version=$(ls /usr/lib/libhailort.so -l)
+  libhailort_version=$(ls /usr/local/lib64/libhailort.so -l)
   libhailort_version_num=${libhailort_version#*libhailort.so.}
 
   ${TAPPAS_WORKSPACE}/scripts/gstreamer/install_hailo_gstreamer.sh --build-mode $GST_HAILO_BUILD_MODE --target-platform $target_platform --gcc-version $gcc_version $compile_num_cores $cross_compile_command
@@ -174,11 +174,12 @@ function install_hailo() {
 function set_gcc_version(){
   if [ "$target_platform" == "rpi" ] || [ "$target_platform" == "rockchip" ]; then
     gcc_version=9
-  else
+  elif command -v lsb_release >/dev/null 2>&1; then
     ubuntu_version=$(lsb_release -r | awk '{print $2}' | awk -F'.' '{print $1}')
     if [ $ubuntu_version -eq 20 ]; then
         gcc_version=9
     fi
+    set -e
   fi
 }
 

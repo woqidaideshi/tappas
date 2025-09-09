@@ -15,8 +15,8 @@ TAPPAS_WORKSPACE = FOLDER_NAME.parent.parent.resolve()
 
 class TappasInstaller(MesonInstaller):
     INCLUDES = [
-        '/usr/include/hailort',
-        '/usr/include/gst-hailo/metadata',
+        '/usr/local/include/hailort',
+        '/usr/local/include/gst-hailo/metadata',
     ]
     LIBARGS_TEMPLATE = "{}-std=c++17"
 
